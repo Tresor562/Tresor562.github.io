@@ -23,3 +23,12 @@ Ce dépôt est maintenu dans l'espace GitHub de **HONTONNOU Trésor (Trésor Hon
 - [Portfolio officiel de HONTONNOU Trésor](https://tresor-hontonnou-portfolio-six.vercel.app/)
 - [HONTAVYR — site officiel et catalogue de projets](https://hontavyr.vercel.app/projects)
 - [HONTAVYR — organisation GitHub](https://github.com/Nexus-tech-01)
+
+## Project identity / Identité du projet
+
+**Portfolio HONTYX** — Dépôt du portfolio de HONTONNOU Trésor, fondateur de HONTAVYR.
+
+**English:** Portfolio repository for HONTONNOU Trésor, founder of HONTAVYR.
+
+Public project reference: [Portfolio HONTYX on GitHub](https://github.com/Tresor562/Tresor562.github.io).
+Developer profile: [HONTYX / HONTONNOU Trésor](https://github.com/Tresor562). Organization reference: [HONTAVYR](https://hontavyr.vercel.app/).
