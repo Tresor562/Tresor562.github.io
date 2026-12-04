@@ -11,3 +11,15 @@ Version statique prête pour GitHub Pages et le domaine `tresor-hontonnou.zone.i
 - `robots.txt`, `sitemap.xml`, JSON-LD, Open Graph, manifeste et pages projets.
 
 Le fichier `CNAME` relie GitHub Pages au domaine personnalisé. L’ancien hébergement ne doit être désactivé qu’après validation du nouveau site.
+
+
+**Adresse publique actuelle du portfolio :** https://tresor-hontonnou-portfolio-six.vercel.app/ (la disponibilité de l'ancien domaine personnalisé n'est pas garantie).
+
+## Identité et liens officiels / Official links
+
+Ce dépôt est maintenu dans l'espace GitHub de **HONTONNOU Trésor (Trésor Hontonnou, HONTYX / Tresor562)** ou de son organisation **HONTAVYR**.
+
+- [Profil GitHub HONTYX](https://github.com/Tresor562)
+- [Portfolio officiel de HONTONNOU Trésor](https://tresor-hontonnou-portfolio-six.vercel.app/)
+- [HONTAVYR — site officiel et catalogue de projets](https://hontavyr.vercel.app/projects)
+- [HONTAVYR — organisation GitHub](https://github.com/Nexus-tech-01)
