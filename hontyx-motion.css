@@ -1,27 +1,20 @@
-/* HONTAVYR motion and typography system: layered after the core layout */
-:root{--hv-display:"Space Grotesk",Inter,system-ui,sans-serif;--hv-body:Inter,system-ui,sans-serif;--hv-motion:cubic-bezier(.22,1,.36,1)}
-body,button,input,textarea{font-family:var(--hv-body)}
-h1,h2,h3,.brand,.km-app-head b,.portrait-signature b{font-family:var(--hv-display);font-optical-sizing:auto}
-h1,h2,h3{letter-spacing:-.045em;text-wrap:balance}
-.section-head h2,.expertise-header h2,.journey-heading h2,.about-copy h2,.vision h2,.contact h2{letter-spacing:-.06em;line-height:1.09;font-weight:700}
-.kicker,.hero-kicker{font-family:var(--hv-body);font-weight:800;letter-spacing:.13em}
-.hero-description,.about-copy p,.vision p,.journey-step p,.expertise p,.bot-card p{line-height:1.75}
-.hv-type-line{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
-.hv-type-inner{display:inline-block;will-change:transform,opacity,filter}
-.hv-type-ready .hv-type-inner{opacity:0;transform:translate3d(0,115%,0) rotate(2deg);filter:blur(8px)}
-.hv-type-ready.hv-type-show .hv-type-inner{animation:hv-type-rise .95s var(--hv-motion) both;animation-delay:var(--hv-delay,0ms)}
-@keyframes hv-type-rise{0%{opacity:0;transform:translate3d(0,115%,0) rotate(2deg);filter:blur(8px)}65%{filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0);filter:blur(0)}}
-.hv-animated-word{display:inline-block;white-space:pre-wrap}
-.hv-animated-word .hv-type-inner{animation-delay:var(--hv-delay,0ms)}
-.hv-section-entrance{transition:opacity .85s var(--hv-motion),transform .85s var(--hv-motion),filter .85s var(--hv-motion)!important}
-.js-motion .reveal.hv-section-entrance:not(.visible){opacity:0;transform:translate3d(0,32px,0);filter:blur(7px)}
-.js-motion .reveal.hv-section-entrance.visible{opacity:1;transform:none;filter:none}
-.hv-card-entrance{transition:opacity .8s var(--hv-motion),transform .8s var(--hv-motion),filter .8s var(--hv-motion),border-color .35s ease,box-shadow .35s ease!important;transition-delay:var(--hv-stagger,0ms)}
-.hv-card-entrance.hv-card-pending{opacity:0!important;transform:translate3d(0,48px,0) scale(.965)!important;filter:blur(8px)!important}
-.hv-card-entrance.hv-card-shown{opacity:1;transform:translate3d(0,0,0) scale(1);filter:none}
-.bot-card.hv-card-shown:hover,.expertise.hv-card-shown:hover,.journey-step.hv-card-shown:hover{transform:translateY(-7px) scale(1.01);border-color:rgba(64,221,255,.45)}
-.hv-underline{background-size:0 2px;background-repeat:no-repeat;background-position:0 100%;background-image:linear-gradient(90deg,#ff7a18,#40ddff);transition:background-size .6s var(--hv-motion)}
-.hv-underline:hover{background-size:100% 2px}
-@media(max-width:750px){.hv-card-entrance.hv-card-pending{transform:translateY(22px) scale(.99)!important;filter:none!important}.hv-type-ready .hv-type-inner{filter:none}}
-@media(prefers-reduced-motion:reduce){.hv-type-ready .hv-type-inner,.hv-card-entrance.hv-card-pending,.js-motion .reveal.hv-section-entrance:not(.visible){animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
-html.motion-off .hv-type-ready .hv-type-inner,html.motion-off .hv-card-entrance.hv-card-pending,html.motion-off .js-motion .reveal.hv-section-entrance:not(.visible){animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important}
+/* HONTAVYR official motion language adapted to HONTYX. */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+:root{--hv-sans:'Geist',Arial,sans-serif;--hv-mono:'Geist Mono',monospace;--hv-serif:'Instrument Serif',Georgia,serif;--hv-ease:cubic-bezier(.16,1,.3,1)}
+body,button,input,textarea{font-family:var(--hv-sans)!important;font-weight:400}
+h1,h2,h3,.brand{font-family:var(--hv-sans)!important;letter-spacing:-.055em}
+.hero h1,.personal-hero h1{letter-spacing:-.065em!important}
+h2{font-weight:600;line-height:1.1;letter-spacing:-.055em}
+h1 em,h2 em,.journey-heading em,.vision em{font-family:var(--hv-serif)!important;font-weight:400;letter-spacing:-.03em}
+.kicker,.hero-kicker,.section-number,.journey-number,.globe-label,.facts-strip span,.bot-category{font-family:var(--hv-mono)!important;letter-spacing:.075em}
+.hv-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.11em;margin-bottom:-.11em}
+.hv-char{display:inline-block;will-change:transform,opacity;animation:hv-letter .85s var(--hv-ease) both;animation-delay:var(--delay,0ms)}
+@keyframes hv-letter{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes hv-rise{from{translate:0 22px;opacity:.1}to{translate:0 0;opacity:1}}
+.hv-motion-card{animation:hv-rise .9s var(--hv-ease) both;animation-delay:var(--hv-delay,0ms)}
+.hv-motion-card:hover{border-color:rgba(255,138,75,.45);box-shadow:0 20px 70px rgba(0,0,0,.26),0 0 25px rgba(255,138,75,.08)}
+.hv-decode{font-variant-ligatures:none}
+.hv-glass-surface{background:linear-gradient(130deg,rgba(255,255,255,.065),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px rgba(255,255,255,.065),0 15px 48px rgba(0,0,0,.2)}
+@supports(backdrop-filter:blur(12px)){.hv-glass-surface{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+@media(prefers-reduced-motion:reduce){.hv-char,.hv-motion-card{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}}
+html.motion-off .hv-char,html.motion-off .hv-motion-card{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}
