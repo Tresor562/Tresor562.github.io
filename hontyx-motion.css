@@ -18,3 +18,17 @@ h1 em,h2 em,.journey-heading em,.vision em{font-family:var(--hv-serif)!important
 @supports(backdrop-filter:blur(12px)){.hv-glass-surface{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
 @media(prefers-reduced-motion:reduce){.hv-char,.hv-motion-card{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}}
 html.motion-off .hv-char,html.motion-off .hv-motion-card{animation:none!important;opacity:1!important;transform:none!important;translate:none!important}
+
+/* V2: immediately perceptible HONTAVYR editorial rhythm and surfaces */
+.personal-hero h1,.personal-hero .family-name,.personal-hero .first-name{font-family:var(--hv-sans)!important;font-weight:700!important;letter-spacing:-.085em!important}
+.personal-hero .first-name{font-family:var(--hv-serif)!important;font-weight:400!important;font-style:italic;letter-spacing:-.045em!important}
+.section-head h2,.expertise-header h2,.about-copy h2,.journey-heading h2,.vision h2,.contact h2{font-family:var(--hv-sans)!important;font-weight:600!important;letter-spacing:-.07em!important;line-height:1.03!important}
+.section-head h2 span,.section-head h2 em,.about-copy h2 em,.vision h2 em,.contact h2 em{font-family:var(--hv-serif)!important;font-weight:400!important;font-style:italic;letter-spacing:-.04em!important}
+.kicker,.hero-kicker,.bot-card .bot-category,.identity-line .alias{font-family:var(--hv-mono)!important;letter-spacing:.09em!important}
+.bot-card,.expertise,.journey-step,.contact-link,.knowme-showcase{transition:transform .65s var(--hv-ease),border-color .45s,box-shadow .5s,background .5s!important;transform-origin:center bottom}
+@media(hover:hover){.bot-card:hover,.expertise:hover,.journey-step:hover,.contact-link:hover,.knowme-showcase:hover{transform:translateY(-9px)!important;border-color:rgba(255,138,75,.5)!important;box-shadow:0 24px 65px rgba(0,0,0,.34),0 0 28px rgba(255,138,75,.08)!important}}
+.hv-motion-card{animation:hv-rise 1s var(--hv-ease) both!important;animation-delay:var(--hv-delay,0ms)!important}
+.hv-word{white-space:nowrap}
+.hv-char{animation-duration:1s!important}
+@media(prefers-reduced-motion:reduce){.hv-motion-card,.hv-char{animation:none!important}}
+html.motion-off .hv-motion-card,html.motion-off .hv-char{animation:none!important}
