@@ -1,0 +1,98 @@
+/* HONTYX / ORBIT — a personal fusion of the HONTAVYR editorial identity
+   and a cosmic, code-inspired interface. All original markup and behavior stay intact. */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@400;500;600;700&display=swap');
+:root {
+ --orbit-bg:#0a0b1e;--orbit-panel:#15152f;--orbit-panel-deep:#101125;
+ --orbit-violet:#a875ff;--orbit-lavender:#e9ddff;--orbit-cyan:#73e6eb;
+ --orbit-mint:#91f7cd;--orbit-gold:#ffb960;--orbit-muted:#b3b5d1;
+ --orbit-line:rgba(170,134,255,.24);--orbit-tech:Orbitron,'Space Grotesk',system-ui,sans-serif;
+ --orbit-body:'Exo 2',Geist,Inter,system-ui,sans-serif;--orbit-code:'Geist Mono',ui-monospace,monospace;
+ --hv-bg:var(--orbit-bg);--hv-deep:#080919;--hv-panel:var(--orbit-panel);
+ --hv-panel2:#1c1a39;--hv-text:#f5f1ff;--hv-muted:var(--orbit-muted);
+ --hv-cyan:var(--orbit-cyan);--hv-blue:#8a78ff;--hv-orange:#ff9b45;--hv-gold:var(--orbit-gold);
+ --hv-stroke:var(--orbit-line);--ink:#f5f1ff;--body:#c1c2d8;--muted:#a6acc7;--line:var(--orbit-line);
+}
+html{color-scheme:dark}
+body{background-color:var(--orbit-bg);background-image:
+ radial-gradient(ellipse at 76% 7%,rgba(120,67,238,.16),transparent 46%),
+ radial-gradient(ellipse at 13% 21%,rgba(47,179,202,.075),transparent 36%),
+ radial-gradient(circle at 23% 47%,#d5c8ff99 0 0.7px,transparent 1.2px),
+ radial-gradient(circle at 80% 25%,#b884ff88 0 1px,transparent 1.6px),
+ radial-gradient(circle at 61% 70%,#80dbea99 0 .8px,transparent 1.2px);
+ background-size:auto,auto,137px 169px,211px 179px,257px 281px;
+ background-attachment:scroll,scroll,fixed,fixed,fixed;color:#f5f1ff}
+header{background:rgba(9,10,28,.88)!important;border-bottom:1px solid var(--orbit-line)!important;backdrop-filter:blur(20px)}
+header .brand{font-family:var(--orbit-tech)!important;letter-spacing:-.045em;font-weight:750}
+header nav a{font-family:var(--orbit-code);font-size:12px;letter-spacing:.02em}
+header nav a:hover,header nav a:focus-visible{color:var(--orbit-mint)!important}
+.hero.personal-hero{background:radial-gradient(ellipse at 79% 45%,#7748be29,transparent 59%),radial-gradient(ellipse at 10% 20%,#1b6c8a15,transparent 65%)!important;min-height:690px;border-bottom:1px solid var(--orbit-line)}
+.personal-hero-grid{gap:clamp(24px,4vw,60px);position:relative}
+.hero .ribbon{opacity:.26!important;filter:saturate(.75) hue-rotate(16deg)}
+.hero-horizon{opacity:.65}
+.personal-hero .hero-kicker,.kicker{color:var(--orbit-mint)!important;font-family:var(--orbit-code)!important;letter-spacing:.13em!important}
+.personal-hero .hero-kicker{border-color:#a875ff65!important;background:#15162de6!important;border-radius:7px!important;box-shadow:0 0 30px #8e59f015}
+.personal-hero .hero-kicker::after{content:'_';color:var(--orbit-mint);animation:orbit-cursor 1.2s steps(2,end) infinite}
+@keyframes orbit-cursor{50%{opacity:0}}
+.personal-hero h1 .family-name{font-family:var(--orbit-tech)!important;font-size:clamp(26px,4.4vw,65px)!important;letter-spacing:-.035em!important;font-weight:750!important;line-height:1.17!important;color:#f3efff!important;text-shadow:0 0 32px #a875ff20;overflow-wrap:normal}
+.personal-hero h1 .first-name{font-family:var(--hv-serif,Georgia)!important;font-size:clamp(60px,8.5vw,120px)!important;letter-spacing:-.05em!important;color:transparent!important;background:linear-gradient(115deg,#f1e6ff 6%,#b68aff 52%,#73e6eb 96%)!important;background-clip:text!important;-webkit-background-clip:text!important;line-height:.99!important}
+.personal-hero h1 .hv-char{color:inherit}
+.identity-line .alias{color:var(--orbit-mint)!important;text-shadow:0 0 19px #91f7cd40}
+.ceo-pill{border-color:#a875ff55!important;background:#17162a!important;color:#e4d5ff!important}
+.hero-description{color:#c3c3d7!important;line-height:1.8!important;max-width:580px}
+.hero-description strong{color:#f4f1ff}
+.hero .button.primary,.nav-contact,.button.primary{background:linear-gradient(115deg,#ae7aff,#7952e5)!important;color:#fff!important;border:1px solid #c39dff77!important;border-radius:9px!important;box-shadow:0 9px 30px #8952ed32!important}
+.button.secondary,.hero .button.secondary{border:1px solid #a875ff75!important;background:#11142ac2!important;color:#e5d9ff!important;border-radius:9px!important}
+.button,.nav-contact{font-family:var(--orbit-code)!important;font-size:12px!important}
+.button.primary:hover,.nav-contact:hover{background:linear-gradient(115deg,#c7a5ff,#8b6af6)!important;box-shadow:0 10px 36px #9957ff55!important}
+.button:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--orbit-mint)!important;outline-offset:4px}
+.hero-personal-links{color:var(--orbit-muted)}
+.portrait-stage{filter:drop-shadow(0 22px 50px #030311aa)}
+.portrait-float{background:linear-gradient(135deg,#b88aff,#7956d1 36%,#77d9ef 69%,#ffbc72);padding:3px;border-radius:0;clip-path:polygon(7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%,0 7%)}
+.hero-portrait{border:0!important;border-radius:0!important;clip-path:polygon(7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%,0 7%);box-shadow:none!important;margin:0!important;background:#13132d!important}
+.portrait-light{background:linear-gradient(180deg,#bc8bff08,transparent 38%,#101126e8),linear-gradient(110deg,#b887ff22,transparent 65%)!important}
+.portrait-orbit{border-color:#a875ff45!important}
+.portrait-signature{background:linear-gradient(135deg,#201c3fdd,#101328ed)!important;border:1px solid #b48aff5c!important;border-radius:11px!important;box-shadow:0 15px 40px #0006,0 0 25px #a875ff12!important}
+.portrait-signature small,.portrait-side-note{color:#c5bafa!important;font-family:var(--orbit-code)!important}
+.signature-symbol{color:var(--orbit-gold)!important}
+.hero-bottom{border-color:var(--orbit-line)!important;color:#c5bafa!important}
+main>section:not(.hero){background:linear-gradient(120deg,rgba(10,11,30,.7),rgba(15,15,37,.8))!important;border-color:var(--orbit-line)!important}
+main>section:not(.hero) .kicker::before{content:'<';color:var(--orbit-violet);margin-right:4px}
+main>section:not(.hero) .kicker::after{content:'/>';color:var(--orbit-violet);margin-left:5px}
+.section-head h2,.expertise-header h2,.about-copy h2,.journey-heading h2,.vision h2,.contact h2{font-family:var(--orbit-tech)!important;font-size:clamp(27px,3.1vw,45px)!important;font-weight:650!important;letter-spacing:-.035em!important;line-height:1.22!important;color:#f1ecff!important}
+.section-head h2 span,.section-head h2 em,.about-copy h2 em,.journey-heading h2 em,.vision h2 em,.contact h2 em{font-family:var(--hv-serif,Georgia)!important;font-size:1.1em!important;font-weight:400!important;font-style:italic!important;background:linear-gradient(110deg,#d9baff,#82e6ef)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;letter-spacing:-.02em!important}
+.bot-card,.expertise,.journey-step,.knowme-showcase,.about-photo,.contact-list,.globe,.facts-strip{border-radius:12px!important;border-color:var(--orbit-line)!important}
+.bot-card,.expertise,.journey-step,.contact-list,.knowme-showcase{background:linear-gradient(145deg,#1a1939,#101127)!important;box-shadow:0 17px 40px #05051555,inset 0 1px 0 #e9deff0e!important;position:relative}
+.bot-card,.expertise,.journey-step{border:1px solid var(--orbit-line)!important}
+.bot-card::after,.expertise::after,.journey-step::after{content:'';position:absolute;pointer-events:none;inset:0 0 auto auto;width:26px;height:26px;border-top:2px solid #a875ffad;border-right:2px solid #a875ffad;border-top-right-radius:11px}
+.bot-card h3,.expertise h3,.journey-step h3{font-family:var(--orbit-tech)!important;font-size:clamp(15px,1.4vw,21px)!important;color:#eee8ff!important;letter-spacing:-.035em!important}
+.bot-card p,.expertise p,.journey-step p,.about-copy p,.contact p,.vision p{color:var(--orbit-muted)!important}
+.bot-card .bot-category,.journey-number,.tags span,.filters button,.status{font-family:var(--orbit-code)!important}
+.bot-card .bot-category,.journey-number,.text-link,.detail-link{color:var(--orbit-mint)!important}
+.expertise>svg,.bot-top svg,.contact-link>svg{color:var(--orbit-violet)!important;stroke:currentColor}
+@media(hover:hover){.bot-card:hover,.expertise:hover,.journey-step:hover,.contact-link:hover,.knowme-showcase:hover{border-color:#b48affb3!important;box-shadow:0 24px 60px #05051599,0 0 32px #a875ff25!important}}
+.filters button{border-color:#a875ff40!important;background:#15152f!important;color:#dbd7ef!important}.filters button.active,.filters button[aria-pressed=true]{background:#a875ff!important;color:#111126!important}
+.bot-search input{background:#121329!important;color:#f5f1ff!important;border-color:#a875ff45!important}
+.contact-link:hover{background:#a875ff15!important}
+.status,.live-dot,.journey-dot,.km-live-dot{color:var(--orbit-mint)}
+footer,.footer{background:#080919!important;border-top:1px solid var(--orbit-line)!important;color:#b9b9d1}
+footer a,.footer a{color:#cec2f4!important}
+@media(max-width:750px){.personal-hero h1 .family-name{font-size:clamp(24px,6.9vw,50px)!important;line-height:1.25!important;letter-spacing:-.055em!important}.personal-hero h1 .first-name{font-size:clamp(56px,15vw,100px)!important}.personal-hero-grid{gap:20px}.hero.personal-hero{min-height:0}.portrait-float{padding:2px}.hero-description{line-height:1.65!important}.hero .ribbon{opacity:.18!important}}
+@media(max-width:390px){.personal-hero h1 .family-name{font-size:clamp(20px,6.6vw,29px)!important}.button,.nav-contact{font-size:11px!important;padding-inline:13px!important}}
+@media(prefers-reduced-motion:reduce){.personal-hero .hero-kicker::after{animation:none!important}body{background-attachment:scroll}}
+html.motion-off .personal-hero .hero-kicker::after{animation:none!important}
+
+/* Project directory and detail pages, sharing the same design language. */
+body.hontyx-project-page{font:16px/1.75 var(--orbit-body);color:#e9e5f6;background-color:var(--orbit-bg)}
+.hontyx-project-page nav,.hontyx-project-page main,.hontyx-project-page footer{width:min(1100px,100%);box-sizing:border-box;padding:clamp(18px,3vw,40px)}
+.hontyx-project-page nav{border-bottom:1px solid var(--orbit-line);font:13px var(--orbit-code);gap:clamp(12px,3vw,30px)}
+.hontyx-project-page nav a{color:#ddd3ff;text-decoration:none}
+.hontyx-project-page main{padding-block:clamp(30px,6vw,82px)}
+.hontyx-project-page h1{color:#f2eaff;font-family:var(--orbit-tech);font-weight:700;letter-spacing:-.045em;font-size:clamp(1.8rem,4.6vw,3.6rem);line-height:1.2;overflow-wrap:anywhere}
+.hontyx-project-page h2{color:var(--orbit-lavender);font-family:var(--orbit-tech);font-size:clamp(1.1rem,2vw,1.4rem);letter-spacing:-.025em}
+.hontyx-project-page p,.hontyx-project-page li{color:#bfc0d8}
+.hontyx-project-page a{color:var(--orbit-mint);text-underline-offset:4px}
+.hontyx-project-page .grid{gap:18px;margin-top:26px}
+.hontyx-project-page .tile{background:linear-gradient(145deg,#1b1939,#101127);border:1px solid var(--orbit-line);border-radius:13px;padding:24px;box-shadow:0 15px 35px #04051650;transition:transform .25s ease,border-color .25s ease}
+.hontyx-project-page .tile:hover{transform:translateY(-4px);border-color:#a875ffbb}
+.hontyx-project-page footer{font:12px/1.8 var(--orbit-code)}
+@media(prefers-reduced-motion:reduce){.hontyx-project-page .tile{transition:none!important;transform:none!important}}
