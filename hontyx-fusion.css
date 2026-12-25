@@ -107,3 +107,70 @@ body.hontyx-project-page{font:16px/1.75 var(--orbit-body);color:#e9e5f6;backgrou
 .personal-hero .first-name .name-dot{color:var(--orbit-gold)!important;-webkit-text-fill-color:var(--orbit-gold)!important}
 .section-head h2 .hv-char,.expertise-header h2 .hv-char,.about-copy h2 .hv-char,.journey-heading h2 .hv-char,.vision h2 .hv-char,.contact h2 .hv-char{color:#eeeaff!important;-webkit-text-fill-color:#eeeaff!important}
 .section-head h2 em .hv-char,.about-copy h2 em .hv-char,.journey-heading h2 em .hv-char,.vision h2 em .hv-char,.contact h2 em .hv-char{color:#b99cf4!important;-webkit-text-fill-color:#b99cf4!important}
+
+/* ORBIT MOTION — directional reveals inspired by the reference portfolio.
+   Reuse existing visibility hooks; no script or content changes. */
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-off) :is(.js-motion .reveal,.hv-reveal) {
+    --orbit-in-x:0px;
+    --orbit-in-y:58px;
+    --orbit-in-scale:.98;
+    --orbit-in-delay:0ms;
+    opacity:0;
+    translate:var(--orbit-in-x) var(--orbit-in-y);
+    scale:var(--orbit-in-scale);
+    transform:none;
+    filter:blur(9px);
+    transition:opacity .8s ease,translate .9s cubic-bezier(.2,1.24,.4,1),scale .9s cubic-bezier(.2,1.24,.4,1),filter .8s ease,transform .35s ease,border-color .35s ease,box-shadow .4s ease !important;
+    transition-delay:var(--orbit-in-delay)!important;
+  }
+  html:not(.motion-off) :is(.reveal,.hv-reveal):is(.bot-card,.expertise,.journey-step,.knowme,.about-photo,.globe,.contact-list,.facts-strip) {
+    --orbit-in-x:-78px;--orbit-in-y:0px;--orbit-in-scale:.92;
+  }
+  html:not(.motion-off) :is(.reveal,.hv-reveal):is(.bot-card,.expertise,.journey-step,.knowme,.about-photo,.globe,.contact-list,.facts-strip):nth-child(even) {
+    --orbit-in-x:78px;
+  }
+  html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+2){--orbit-in-delay:130ms}
+  html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+3){--orbit-in-delay:260ms}
+  html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+4){--orbit-in-delay:390ms}
+
+  /* A reveal card already has its own scroll animation; avoid double motion. */
+  html:not(.motion-off) .hv-motion-card:is(.reveal,.hv-reveal){animation:none!important}
+  html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible) {
+    opacity:1;translate:0 0;scale:1;filter:none;
+  }
+  html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible):is(.section-head,.expertise-header,.about-copy,.journey-heading,.bots-heading,.vision-layout>div,.contact-layout>div) > :is(.kicker,h2,h3,p:not(.kicker),.email-link) {
+    animation:orbit-text-rise .78s cubic-bezier(.2,1.1,.4,1) both;
+  }
+  html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible) > :is(h2,h3){animation-delay:90ms}
+  html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible) > p:not(.kicker){animation-delay:180ms}
+  @keyframes orbit-text-rise {
+    from{opacity:0;translate:0 28px;filter:blur(5px)}
+    to{opacity:1;translate:0 0;filter:none}
+  }
+  /* Detail pages have no visibility script: animate on entry with a safe fallback. */
+  .hontyx-project-page main>h1{animation:orbit-text-rise .75s both}
+  .hontyx-project-page main>p{animation:orbit-text-rise .8s .1s both}
+  @supports (animation-timeline:view()) {
+    .hontyx-project-page .tile {
+      animation:orbit-project-card linear both;animation-timeline:view();
+      animation-range:entry 0% entry 85%;
+    }
+    .hontyx-project-page .tile:nth-child(even){--orbit-project-x:56px}
+    @keyframes orbit-project-card {
+      from{opacity:0;translate:var(--orbit-project-x,-56px) 0;scale:.94;filter:blur(8px)}
+      to{opacity:1;translate:0 0;scale:1;filter:none}
+    }
+  }
+  @media(max-width:700px){
+    html:not(.motion-off) :is(.js-motion .reveal,.hv-reveal){--orbit-in-y:30px}
+    html:not(.motion-off) :is(.reveal,.hv-reveal):is(.bot-card,.expertise,.journey-step,.knowme,.about-photo,.globe,.contact-list,.facts-strip){--orbit-in-x:-28px;--orbit-in-y:0px;--orbit-in-scale:.97}
+    html:not(.motion-off) :is(.reveal,.hv-reveal):is(.bot-card,.expertise,.journey-step,.knowme,.about-photo,.globe,.contact-list,.facts-strip):nth-child(even){--orbit-in-x:28px}
+    .hontyx-project-page .tile{--orbit-project-x:0px!important}
+  }
+  @media(hover:hover){html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible):is(.bot-card,.expertise,.journey-step):hover{transform:translateY(-7px)!important}}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(.reveal,.hv-reveal){opacity:1!important;translate:none!important;scale:none!important;filter:none!important;transform:none!important;transition:none!important}
+}
+html.motion-off :is(.reveal,.hv-reveal){opacity:1!important;translate:none!important;scale:none!important;filter:none!important;transform:none!important;transition:none!important}
