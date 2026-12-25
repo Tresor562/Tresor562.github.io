@@ -96,3 +96,14 @@ body.hontyx-project-page{font:16px/1.75 var(--orbit-body);color:#e9e5f6;backgrou
 .hontyx-project-page .tile:hover{transform:translateY(-4px);border-color:#a875ffbb}
 .hontyx-project-page footer{font:12px/1.8 var(--orbit-code)}
 @media(prefers-reduced-motion:reduce){.hontyx-project-page .tile{transition:none!important;transform:none!important}}
+
+/* The existing entrance effect creates letter spans with per-letter colours.
+   Keep the animation, but establish readable final colours on those spans. */
+.personal-hero .family-name .hv-char,
+.personal-hero .family-name .hv-word{color:#f3efff!important;-webkit-text-fill-color:#f3efff!important}
+.personal-hero .first-name{color:#d4b9ff!important;background:none!important;-webkit-text-fill-color:initial!important}
+.personal-hero .first-name .hv-char,.personal-hero .first-name .hv-word{color:#d9c2ff!important;-webkit-text-fill-color:#d9c2ff!important}
+.personal-hero .first-name .hv-char:nth-last-child(-n+3){color:#8ce8ed!important;-webkit-text-fill-color:#8ce8ed!important}
+.personal-hero .first-name .name-dot{color:var(--orbit-gold)!important;-webkit-text-fill-color:var(--orbit-gold)!important}
+.section-head h2 .hv-char,.expertise-header h2 .hv-char,.about-copy h2 .hv-char,.journey-heading h2 .hv-char,.vision h2 .hv-char,.contact h2 .hv-char{color:#eeeaff!important;-webkit-text-fill-color:#eeeaff!important}
+.section-head h2 em .hv-char,.about-copy h2 em .hv-char,.journey-heading h2 em .hv-char,.vision h2 em .hv-char,.contact h2 em .hv-char{color:#b99cf4!important;-webkit-text-fill-color:#b99cf4!important}
