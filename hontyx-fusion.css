@@ -174,3 +174,39 @@ body.hontyx-project-page{font:16px/1.75 var(--orbit-body);color:#e9e5f6;backgrou
   :is(.reveal,.hv-reveal){opacity:1!important;translate:none!important;scale:none!important;filter:none!important;transform:none!important;transition:none!important}
 }
 html.motion-off :is(.reveal,.hv-reveal){opacity:1!important;translate:none!important;scale:none!important;filter:none!important;transform:none!important;transition:none!important}
+
+/* Existing page code marks some reveal elements visible ahead of scrolling.
+   Use a viewport-linked entrance on modern browsers, independent of that
+   eager fallback, so the original directional effect is actually seen. */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    html:not(.motion-off) :is(.js-motion .reveal,.hv-reveal){
+      --orbit-start:0%;--orbit-end:62%;
+      animation:orbit-viewport-reveal 1s linear both!important;
+      animation-timeline:view(block)!important;
+      animation-range:entry var(--orbit-start) entry var(--orbit-end)!important;
+      transition:transform .35s ease,border-color .35s ease,box-shadow .4s ease!important;
+      transition-delay:0s!important;
+    }
+    html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+2){--orbit-start:7%;--orbit-end:70%}
+    html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+3){--orbit-start:15%;--orbit-end:82%}
+    html:not(.motion-off) :is(.bots-grid,.expertise-grid,.journey-grid)>:is(.reveal,.hv-reveal):nth-child(4n+4){--orbit-start:22%;--orbit-end:90%}
+    @keyframes orbit-viewport-reveal{
+      0%{opacity:0;translate:var(--orbit-in-x) var(--orbit-in-y);scale:var(--orbit-in-scale);filter:blur(9px)}
+      70%{opacity:.92;translate:calc(var(--orbit-in-x) * -.055) calc(var(--orbit-in-y) * -.055);scale:1.008;filter:blur(.6px)}
+      100%{opacity:1;translate:0 0;scale:1;filter:none}
+    }
+    html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible):is(.section-head,.expertise-header,.about-copy,.journey-heading,.bots-heading,.vision-layout>div,.contact-layout>div)>:is(.kicker,h2,h3,p:not(.kicker),.email-link){
+      animation:orbit-text-rise 1s linear both;
+      animation-timeline:view(block);
+      animation-range:entry 0% entry 70%;
+      animation-delay:0s!important;
+    }
+    html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible)>:is(h2,h3){animation-delay:0s!important}
+    html:not(.motion-off) :is(.js-motion .reveal.visible,.hv-reveal.hv-visible)>p:not(.kicker){animation-delay:0s!important}
+    /* Never conceal focused links or form controls during keyboard navigation. */
+    html:not(.motion-off) :is(.js-motion .reveal,.hv-reveal):focus-within{
+      animation:none!important;opacity:1!important;translate:none!important;scale:none!important;filter:none!important
+    }
+  }
+}
